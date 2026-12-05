@@ -171,7 +171,6 @@ if [ ${_AAKE_ENV_FAILURES} -eq 0 ]; then
     echo ""
     echo "Ready for building ARK-OS"
     echo "========================================"
-    return 0 2>/dev/null || exit 0
 else
     echo "ARK-OS Environment Configuration Incomplete"
     echo "Errors: ${_AAKE_ENV_FAILURES} required dependency check(s) failed."
@@ -179,3 +178,11 @@ else
     echo "========================================"
     return 1 2>/dev/null || exit 1
 fi
+
+# 12. Check Latest Kernel and Sysbuilts
+echo "Checking Latest Kernel and Sysbuilts"
+if [ -f "${ARKOS_ROOT}/components/boot/scripts/sync.sh" ]; then
+    (cd "${ARKOS_ROOT}/components/boot" && bash ./scripts/sync.sh)
+fi
+
+return 0 2>/dev/null || exit 0
